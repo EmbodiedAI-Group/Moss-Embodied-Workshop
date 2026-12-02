@@ -82,3 +82,96 @@
 .article-figure img{width:100%;height:auto;background:var(--paper)}
 .article-figure figcaption{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.85}
 @media(max-width:760px){.article-figure{margin:28px 0 32px}.article-figure figcaption{font-size:13px}}
+
+/* Keep the real-robot catalog in the article’s reading column. */
+.real-task-catalog {
+  margin: 34px 0 40px;
+}
+.real-task-catalog [id],
+#real-eval-start {
+  scroll-margin-top: 92px;
+}
+.real-task-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  border-block: 1px solid var(--line);
+}
+.real-task-nav a,
+.real-task-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  text-underline-offset: 4px;
+}
+.real-task-note,
+.real-task-name {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.real-task-note {
+  margin: 12px 0 0;
+}
+.real-task-platform {
+  margin-top: 36px;
+}
+.real-task-platform > h4 {
+  margin: 0;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 10px;
+  font-size: 1.35rem;
+  line-height: 1.5;
+}
+.real-task-platform > h4 span {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.real-task {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.real-task h5 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.real-task-description p {
+  margin: 8px 0 0;
+}
+.real-task-description .real-task-name {
+  margin-top: 1px;
+}
+.real-task-score {
+  font-variant-numeric: tabular-nums;
+}
+.real-task-score strong {
+  margin-right: 0.4em;
+}
+.real-task-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--ink);
+}
+.real-task-nav a:focus-visible,
+.real-task-source:focus-visible,
+.real-task-video:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .real-task {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .real-task-video {
+    max-width: 480px;
+  }
+}

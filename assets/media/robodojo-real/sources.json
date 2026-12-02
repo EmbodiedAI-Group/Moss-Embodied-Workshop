@@ -1,0 +1,279 @@
+{
+  "dataset": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo",
+  "revision": "7289160159f99f9a65d3dc56921b053e14676326",
+  "license": "Apache-2.0",
+  "licenseNotice": "THIRD_PARTY_NOTICES/robodojo-dataset.txt",
+  "posterMethod": "One frame from each source clip, resized to 480px wide with aspect ratio preserved and encoded as WebP.",
+  "tasks": [
+    {
+      "id": "disassemble-lego",
+      "platform": "Piper X",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/disassemble-lego/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/disassemble-lego.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/disassemble_LEGO/piper_x/preview_video/episode_0000000_cam_head.mp4",
+      "video": "disassemble-lego.mp4",
+      "poster": "disassemble-lego.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "1e8141bdfdc1979a50dd696493d55b16ae4ec35b840b717e505c34c96ed7b961",
+      "posterFrameIndex": 227
+    },
+    {
+      "id": "cap-pen",
+      "platform": "Piper X",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/cap-pen/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/cap-pen.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/cap_pen/piper_x/preview_video/episode_0000000_cam_head.mp4",
+      "video": "cap-pen.mp4",
+      "poster": "cap-pen.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "797c26e30a04c55f319aed048ed12766b31d1a207e6bf6d90bc347c10850ecee",
+      "posterFrameIndex": 172
+    },
+    {
+      "id": "classify-objects",
+      "platform": "Piper X",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/classify-objects/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/classify-objects.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/classify_objects/piper_x/preview_video/episode_0000000_cam_head.mp4",
+      "video": "classify-objects.mp4",
+      "poster": "classify-objects.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "4aa1f65d1f0110296e00f91783b529cd88e0b45d3989a12965c2b6d921d0521e",
+      "posterFrameIndex": 374
+    },
+    {
+      "id": "hang-mugs",
+      "platform": "Piper X",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/hang-mugs/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/hang-mugs.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/hang_mugs/piper_x/preview_video/episode_0000000_cam_head.mp4",
+      "video": "hang-mugs.mp4",
+      "poster": "hang-mugs.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "8e8f30011ad79118075f1ec1ecc3f92e37ec1d89a9de8b550b5700dbc40461f9",
+      "posterFrameIndex": 310
+    },
+    {
+      "id": "sweep-blocks",
+      "platform": "Piper X",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/sweep-blocks/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/sweep-blocks.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/sweep_blocks/piper_x/preview_video/episode_0000000_cam_head.mp4",
+      "video": "sweep-blocks.mp4",
+      "poster": "sweep-blocks.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "745872c774e3e148cf9d9bf45363b4e26d68810d3b6483a910238950517f66ff",
+      "posterFrameIndex": 220
+    },
+    {
+      "id": "pack-objects-into-backpack",
+      "platform": "Piper X",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/pack-objects-into-backpack/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/pack-objects-into-backpack.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/pack_objects_into_backpack/piper_x/preview_video/episode_0000000_cam_head.mp4",
+      "video": "pack-objects-into-backpack.mp4",
+      "poster": "pack-objects-into-backpack.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "34ea67d689ea1c636a91c7f79d15aaebfa8d3f0c78ab900fa8bca9e6fa2178d3",
+      "posterFrameIndex": 209
+    },
+    {
+      "id": "fill-pen-holder",
+      "platform": "Piper",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/fill-pen-holder/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/fill-pen-holder.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/fill_pen_holder/piper/preview_video/episode_0000000_cam_head.mp4",
+      "video": "fill-pen-holder.mp4",
+      "poster": "fill-pen-holder.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "82b9a5dd16a2d1f70c4e4e3b078ce3be4e0cf5303b57ae96e3a400317022ed29",
+      "posterFrameIndex": 256
+    },
+    {
+      "id": "put-objects-into-basket",
+      "platform": "Piper",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/put-objects-into-basket/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/put-objects-into-basket.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/put_objects_into_basket/piper/preview_video/episode_0000000_cam_head.mp4",
+      "video": "put-objects-into-basket.mp4",
+      "poster": "put-objects-into-basket.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "303c5fdba3aade75026986edda92ec3edf1ebfb41fd1e570a6a5a74d052ba82a",
+      "posterFrameIndex": 382
+    },
+    {
+      "id": "stack-and-cover-blocks",
+      "platform": "Piper",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/stack-and-cover-blocks/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/stack-and-cover-blocks.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/stack_and_cover_blocks/piper/preview_video/episode_0000000_cam_head.mp4",
+      "video": "stack-and-cover-blocks.mp4",
+      "poster": "stack-and-cover-blocks.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "91aa70abe19089332d189ce4b703dd783f4dee2c6d173dac90bb3e88282d085e",
+      "posterFrameIndex": 353
+    },
+    {
+      "id": "stack-bowls",
+      "platform": "Piper",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/stack-bowls/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/stack-bowls.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/stack_bowls/piper/preview_video/episode_0000000_cam_head.mp4",
+      "video": "stack-bowls.mp4",
+      "poster": "stack-bowls.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "8489e295da2ffc71c0f3a3d65be5a19d34f2087045885fc2c3ad8ee1f15e9e10",
+      "posterFrameIndex": 231
+    },
+    {
+      "id": "stand-up-bottles",
+      "platform": "Piper",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/stand-up-bottles/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/stand-up-bottles.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/stand_up_bottles/piper/preview_video/episode_0000000_cam_head.mp4",
+      "video": "stand-up-bottles.mp4",
+      "poster": "stand-up-bottles.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "356c6e4a522a9c2db8b14d3a937b8fabd79b705d905cbd41a1c1252efe3b2975",
+      "posterFrameIndex": 245
+    },
+    {
+      "id": "insert-charger",
+      "platform": "Piper",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/insert-charger/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/insert-charger.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/insert_charger/piper/preview_video/episode_0000000_cam_head.mp4",
+      "video": "insert-charger.mp4",
+      "poster": "insert-charger.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "9bcd8d89c6921da895cbd783ac657d4a7c0b9704518dfd55dd7b9ea6a8fdab88",
+      "posterFrameIndex": 407
+    },
+    {
+      "id": "insert-tubes",
+      "platform": "ARX X5",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/insert-tubes/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/insert-tubes.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/insert_tubes/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+      "video": "insert-tubes.mp4",
+      "poster": "insert-tubes.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "eba3ad5ac64abdfff790b33b11e0c64b5b7d6301dae78a0502b2e5b58d21b9b0",
+      "posterFrameIndex": 288
+    },
+    {
+      "id": "make-bread",
+      "platform": "ARX X5",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/make-bread/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/make-bread.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/make_bread/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+      "video": "make-bread.mp4",
+      "poster": "make-bread.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "1f5602621be418e7e53d99e2e7942fa619663a03ee8712a192f3ce9cb71f54b6",
+      "posterFrameIndex": 496
+    },
+    {
+      "id": "make-food",
+      "platform": "ARX X5",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/make-food/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/make-food.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/make_food/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+      "video": "make-food.mp4",
+      "poster": "make-food.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "d7bb405320af1e8a45bc74cc7dbe9969e9cf9f0e60e79444298ad38937d24495",
+      "posterFrameIndex": 504
+    },
+    {
+      "id": "pack-and-pour-fruit",
+      "platform": "ARX X5",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/pack-and-pour-fruit/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/pack-and-pour-fruit.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/pack_and_pour_fruit/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+      "video": "pack-and-pour-fruit.mp4",
+      "poster": "pack-and-pour-fruit.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "0c726a02470d0bbafaa34065d7a94715ac53657e37661add89942e9757b1f627",
+      "posterFrameIndex": 350
+    },
+    {
+      "id": "cover-blocks",
+      "platform": "ARX X5",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/cover-blocks/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/cover-blocks.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/cover_blocks/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+      "video": "cover-blocks.mp4",
+      "poster": "cover-blocks.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "f67bb550acdfb93e3b0c8be76afe564ffc1c3aa49db35c2f5dd579ad9c850752",
+      "posterFrameIndex": 344
+    },
+    {
+      "id": "store-in-safe",
+      "platform": "ARX X5",
+      "taskPage": "https://robodojo-benchmark.com/doc/real-tasks/store-in-safe/",
+      "officialVideo": "https://robodojo-benchmark.com/doc/videos/real-tasks/store-in-safe.mp4",
+      "datasetVideo": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/store_in_safe/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+      "video": "store-in-safe.mp4",
+      "poster": "store-in-safe.webp",
+      "dimensions": [
+        640,
+        480
+      ],
+      "sha256": "c341a97743c8b810f783971aa045b4eac050f53513fb8d362b4b5f2f5a2112ec",
+      "posterFrameIndex": 315
+    }
+  ]
+}
