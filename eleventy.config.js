@@ -18,7 +18,7 @@ export default function (config) {
   config.addPassthroughCopy({ 'assets': 'assets' });
   config.addFilter('markdown', (value = '', kind = '') => {
     let index = 0;
-    const ids = kind === 'talk' ? ['intro-title', 'insights-title', 'forceband-title'] : [];
+    const ids = kind === 'wang-zhi' ? ['intro-title', 'insights-title', 'forceband-title'] : [];
     return md.render(value).replace(/(src|href)="\/(?!\/)/g, '$1="').replace(/<h2>/g, () => {
       const id = ids[index] || `section-${index + 1}`;
       index += 1;
@@ -28,6 +28,8 @@ export default function (config) {
   config.addFilter('limit', (items, count) => items.slice(0, count));
   config.addFilter('lines', (value = '') => value.split('\n').filter(Boolean));
   config.addFilter('safeDate', (value = '') => value.slice(0, 10).replaceAll('-', '.'));
+  const weekday = new Intl.DateTimeFormat('zh-CN', { weekday: 'short', timeZone: 'Asia/Shanghai' });
+  config.addFilter('eventWeekday', (date) => weekday.format(new Date(`${date}T00:00:00+08:00`)));
   config.setNunjucksEnvironmentOptions({ autoescape: true });
   return { dir: { input: 'site', output: '_site', includes: '_includes' }, templateFormats: ['njk'] };
 }

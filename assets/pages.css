@@ -106,6 +106,7 @@
 .article h3{font-size:1.12rem;line-height:1.6;margin:28px 0 12px}
 .article p{font-size:1rem;line-height:2;color:var(--muted);margin:0 0 20px}
 .article strong{color:var(--ink);font-weight:650}
+.page-talk :is(.article,.speaker-copy,.agenda) a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
 .article section+section{margin-top:38px;padding-top:30px;border-top:1px solid var(--line)}
 .result-note{margin:26px 0 12px;padding-block:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .result-note p{margin:0}
@@ -132,6 +133,8 @@
 
 /* Research imagery is displayed uncropped so its scientific annotations remain intact. */
 .talk-figure{margin:0 0 44px;padding-bottom:18px;border-bottom:1px solid var(--line)}.talk-figure img{display:block;width:100%;height:auto;background:#fff}.talk-figure figcaption{margin-top:12px;color:var(--muted);font-size:.8rem;line-height:1.6}.talk-figure figcaption a{color:var(--blue);text-underline-offset:3px}@media(max-width:760px){.talk-figure{margin-bottom:30px}}
+.talk-card-visual{aspect-ratio:2.3;background:#fff}
+.talk-card-visual img{object-fit:contain}
 
 .page-talk .join-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:start}
 .page-talk .join-card .join-qr{width:100%;max-width:300px;margin:0}

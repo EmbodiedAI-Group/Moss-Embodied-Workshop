@@ -14,7 +14,9 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke
 h1,h2,h3,h4,p,figure{margin:0}
 h1,h2,h3,h4{font-weight:750;line-height:1.3;letter-spacing:-.03em;text-wrap:balance}
 time{font-variant-numeric:tabular-nums}
+.event-range{white-space:nowrap}
 .skip-link{position:absolute;top:-90px;left:20px;padding:10px 20px;background:var(--blue);color:#fff;z-index:20}
+.skip-link:hover{color:#fff}
 .skip-link:focus{top:0}
 .site-header,.site-footer,main>.section-shell,.home-opening,.event-strip{max-width:1536px;margin-inline:auto}
 .site-header{min-height:64px;padding:6px var(--gutter);display:flex;justify-content:space-between;align-items:center;gap:28px;position:relative}
@@ -54,6 +56,7 @@ time{font-variant-numeric:tabular-nums}
 .event-strip strong{color:var(--blue);white-space:nowrap}
 .event-strip .event-action{margin-left:auto;border:0;display:flex;align-items:center;gap:18px;color:var(--blue);white-space:nowrap;font-weight:700}
 .event-strip:hover .event-action{text-decoration:underline}
+@media(max-width:600px){.event-strip>.event-research{grid-column:1 / -1}}
 .section-heading{display:flex;align-items:center;gap:24px;margin-bottom:24px}
 .section-heading h2{font-size:clamp(28px,3.65vw,56px);font-weight:850;flex-shrink:0}
 .heading-rule{height:1px;flex:1;background:var(--line)}
