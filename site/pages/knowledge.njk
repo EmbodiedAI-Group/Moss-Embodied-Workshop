@@ -12,18 +12,26 @@ permalink: knowledge.html
   <nav class="knowledge-jumps" aria-label="知识分享页内导航"><a href="#articles">阅读文章</a><a href="#learning-path">学习路线</a><a href="#open-resources">开源书架</a></nav>
 </div></section>
 <div class="container knowledge-body">
-  <section id="articles" aria-labelledby="articles-title">
-    <div class="knowledge-section-heading"><h2 id="articles-title">从这一篇开始</h2><span>每周知识分享</span></div>
-    {% for item in library.knowledgeArticles %}<article class="knowledge-feature">
-      <div class="knowledge-feature-main">
-        <h3><a data-content-link href="{{ item.url }}"><span data-transition-title>{{ item.title }}</span></a></h3>
-        <p class="knowledge-meta">第 {{ item.episode }} 篇 <span aria-hidden="true">·</span> <time datetime="{{ item.date }}">{{ item.date | safeDate }}</time> <span aria-hidden="true">·</span> 约 {{ item.readingMinutes }} 分钟</p>
-        <p class="knowledge-feature-summary">{{ item.summary }}</p>
-        <a class="text-action" data-content-link href="{{ item.url }}">阅读第 {{ item.episode }} 篇 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-      </div>
-      <div class="knowledge-feature-outline"><p>这篇文章会讲什么</p><ol>{% for heading in item.headings | limit(4) %}<li><a href="{{ item.url }}#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ol></div>
-    </article>{% endfor %}
-  </section>
+  <div id="articles">
+    {% set articleSections = [
+      { id: "topic-articles", title: "专题文章", items: library.knowledgeTopics },
+      { id: "series-articles", title: "系列专栏", items: library.knowledgeSeries }
+    ] %}
+    {% for section in articleSections %}{% if section.items.length %}
+    <section id="{{ section.id }}" class="knowledge-section" aria-labelledby="{{ section.id }}-title">
+      <div class="knowledge-section-heading"><h2 id="{{ section.id }}-title">{{ section.title }}</h2></div>
+      {% for item in section.items %}<article class="knowledge-feature">
+        <div class="knowledge-feature-main">
+          <h3><a data-content-link href="{{ item.url }}"><span data-transition-title>{{ item.title }}</span></a></h3>
+          <p class="knowledge-meta">{{ item.series }}{% if item.episode %} <span aria-hidden="true">·</span> 第 {{ item.episode }} 篇{% endif %} <span aria-hidden="true">·</span> <time datetime="{{ item.date }}">{{ item.date | safeDate }}</time> <span aria-hidden="true">·</span> 约 {{ item.readingMinutes }} 分钟</p>
+          <p class="knowledge-feature-summary">{{ item.summary }}</p>
+          <a class="text-action" data-content-link href="{{ item.url }}">阅读文章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+        </div>
+        <div class="knowledge-feature-outline"><p>这篇文章会讲什么</p><ol>{% for heading in item.headings | limit(4) %}<li><a href="{{ item.url }}#{{ heading.id }}">{{ heading.title }}</a></li>{% endfor %}</ol></div>
+      </article>{% endfor %}
+    </section>
+    {% endif %}{% endfor %}
+  </div>
   <section id="learning-path" class="knowledge-section" aria-labelledby="path-title">
     <div class="knowledge-section-heading"><h2 id="path-title">一条连续的学习路线</h2></div>
     <p class="knowledge-section-intro">先建立共同语言，再读懂数据和模型，最后回到实际系统。下面是专栏将依次展开的四个方向。</p>
