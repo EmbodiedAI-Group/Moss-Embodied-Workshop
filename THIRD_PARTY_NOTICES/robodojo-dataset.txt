@@ -1,7 +1,9 @@
-RoboDojo insertion demonstration frames
+RoboDojo insertion frames and 18 real-robot demonstration videos
 Source: RoboDojo-Benchmark/RoboDojo official dataset, revision 7289160159f99f9a65d3dc56921b053e14676326
 https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/tree/7289160159f99f9a65d3dc56921b053e14676326
 Moss具身工坊 extracted one frame per video, resized the frames and added labels.
+The 18 MP4 files are unmodified. Their posters are extracted, resized frames.
+Per-task source URLs and checksums: assets/media/robodojo-real/sources.json
 
 
                                  Apache License
