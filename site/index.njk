@@ -72,7 +72,7 @@ permalink: index.html
         <h3 data-transition-title>{{ talk.shortTitle or talk.title }}</h3>
         <p>{{ talk.summary }}</p>
         {% if talk.awards %}<p class="research-award">{% for award in talk.awards | lines %}{{ award }}<br>{% endfor %}</p>{% endif %}
-        <a data-content-link class="text-action" href="{{ talk.url }}"><span>{% if not talk.eventEnded %}查看分享预告{% elif talk.video %}阅读直播回顾{% else %}查看分享资料{% endif %}</span> ↗</a>
+        <a data-content-link class="text-action" href="{{ talk.url }}"><span>{% if not talk.eventEnded %}查看分享预告{% elif talk.video %}阅读直播回顾{% else %}查看相关资料{% endif %}</span> ↗</a>
       </div>
     </div>
     {% endif %}

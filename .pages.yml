@@ -196,7 +196,7 @@ content:
     label: 奖项（一行一项）
     type: text
   - name: agenda
-    label: 分享大纲
+    label: 正文目录（选填）
     type: rich-text
   - name: imageCredit
     label: 图片来源名称
