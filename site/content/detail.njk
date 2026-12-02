@@ -37,9 +37,9 @@ layout: base.njk
           {% if item.eventAccess and not item.eventEnded %}<div><dt>参会方式</dt><dd>{{ item.eventAccess }}</dd></div>{% endif %}
         </dl>
         {% if item.eventEnded %}
-          <a class="button" href="{% if wangZhi %}#intro-title{% else %}#talk-reading{% endif %}">{% if item.video %}阅读直播回顾{% else %}查看分享资料{% endif %} ↗</a>
+          <a class="button" href="{% if wangZhi %}#intro-title{% else %}#talk-reading{% endif %}">{% if item.video %}阅读直播回顾{% else %}查看相关资料{% endif %} ↗</a>
         {% elif item.eventAccess %}
-          <a class="button" href="#talk-reading">阅读分享导读 ↗</a>
+          <a class="button" href="#talk-reading">查看相关资料 ↗</a>
         {% else %}
           <a class="button" href="index.html#join">加入社群了解参会方式 ↗</a>
         {% endif %}
@@ -55,7 +55,7 @@ layout: base.njk
     <article class="article" id="talk-reading"><section>{{ item.body | markdown("wang-zhi" if wangZhi else "") | safe }}</section></article>
     {% if item.agenda or item.sourceLinks %}
       <aside>
-        {% if item.agenda %}<section class="agenda" id="agenda"><h2 id="agenda-title">{% if item.eventEnded and item.video %}回顾目录{% else %}导读目录{% endif %}</h2>{{ item.agenda | markdown | safe }}</section>{% endif %}
+        {% if item.agenda %}<section class="agenda" id="agenda"><h2 id="agenda-title">{% if item.eventEnded and item.video %}回顾目录{% else %}正文目录{% endif %}</h2>{{ item.agenda | markdown | safe }}</section>{% endif %}
         {% if item.sourceLinks %}
           <section class="project-links" aria-labelledby="links-title">
             <h2 id="links-title">{% if wangZhi %}相关项目{% else %}相关资料{% endif %}</h2>

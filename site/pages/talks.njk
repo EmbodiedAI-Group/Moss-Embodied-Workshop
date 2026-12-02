@@ -16,7 +16,7 @@ permalink: talks.html
         <h3 data-transition-title>{{ item.title }}</h3>
         <p><time datetime="{{ item.eventDate }}T{{ item.eventStart }}:00+08:00">{{ item.eventDate }}{% if not item.eventEnded %}（{{ item.eventDate | eventWeekday }}）{% endif %} · <span class="event-range">{{ item.eventStart }}–{{ item.eventEnd }} 北京时间</span></time></p>
         <p>{{ item.summary }}</p>
-        <span class="card-cta">{% if not item.eventEnded %}查看分享预告{% elif item.video %}阅读回顾{% else %}查看分享资料{% endif %} ↗</span>
+        <span class="card-cta">{% if not item.eventEnded %}查看分享预告{% elif item.video %}阅读回顾{% else %}查看相关资料{% endif %} ↗</span>
       </div>
     </a>
     {% endfor %}
