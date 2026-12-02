@@ -1,0 +1,65 @@
+{
+  "article": "knowledge-robodojo.html",
+  "assets": [
+    {
+      "path": "assets/media/robodojo-insert-tubes-demos.webp",
+      "dimensions": [
+        1200,
+        635
+      ],
+      "credit": "RoboDojo-Benchmark",
+      "source": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo",
+      "revision": "7289160159f99f9a65d3dc56921b053e14676326",
+      "license": "Apache-2.0",
+      "licenseNotice": "THIRD_PARTY_NOTICES/robodojo-dataset.txt",
+      "method": "Extracted video frames with OpenCV, resized proportionally and added labels in Pillow.",
+      "frames": [
+        {
+          "source": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_lerobot_v21_video/videos/chunk-001/observation.images.cam_high/episode_001300.mp4",
+          "frameIndex": 159,
+          "episode": 1300,
+          "environment": "simulation"
+        },
+        {
+          "source": "https://huggingface.co/datasets/RoboDojo-Benchmark/RoboDojo/resolve/7289160159f99f9a65d3dc56921b053e14676326/data/RoboDojo_real/insert_tubes/arx_x5/preview_video/episode_0000000_cam_head.mp4",
+          "frameIndex": 222,
+          "episode": 0,
+          "environment": "real-world ARX X5"
+        }
+      ]
+    },
+    {
+      "path": "assets/media/robodojo-task-overview.webp",
+      "dimensions": [
+        1200,
+        1010
+      ],
+      "credit": "Moss 具身工坊",
+      "source": "https://arxiv.org/html/2607.04434v3#S3.F2",
+      "method": "Original graphic drawn in Pillow using the task taxonomy and counts in the paper."
+    },
+    {
+      "path": "assets/media/robodojo-generalization-scores.webp",
+      "dimensions": [
+        1200,
+        770
+      ],
+      "credit": "Moss 具身工坊",
+      "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
+      "dataSource": "https://robodojo-benchmark.com/data/leaderboard.generated.json",
+      "dataDate": "2026-12-01",
+      "metric": "Generalization Score",
+      "values": {
+        "Motubrain 2.0": {
+          "standard": 61.06,
+          "randomized": 32.17
+        },
+        "Era0": {
+          "standard": 53.11,
+          "randomized": 42.63
+        }
+      },
+      "method": "Original chart drawn in Matplotlib."
+    }
+  ]
+}
