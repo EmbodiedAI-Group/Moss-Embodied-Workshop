@@ -119,10 +119,10 @@ content:
     label: 相关外部链接
     type: string
   - name: series
-    label: 系列名称（专栏文章填写）
+    label: 专栏或专题名称
     type: string
   - name: episode
-    label: 系列篇号
+    label: 系列篇号（单篇专题留空）
     type: number
   - name: author
     label: 作者
