@@ -7,7 +7,7 @@ permalink: "{{ item.url }}"
 eleventyComputed:
   title: "{{ item.title }}"
   detailKind: "{{ item.kind }}"
-  bodyClass: "{% if item.kind == 'talk' %}page-talk{% elif item.kind == 'knowledge' and item.series %}page-knowledge-article{% else %}page-project-detail{% endif %}"
+  bodyClass: "{% if item.kind == 'talk' %}page-talk{% if item.researchLayout %} page-talk--research{% endif %}{% elif item.kind == 'knowledge' and item.series %}page-knowledge-article{% else %}page-project-detail{% endif %}"
 layout: base.njk
 ---
 {% if item.kind == 'knowledge' and item.series %}
@@ -34,7 +34,7 @@ layout: base.njk
           </div>
           {% if item.eventFormat %}<div><dt>活动形式</dt><dd>{{ item.eventFormat }}</dd></div>{% endif %}
           <div><dt>主办社区</dt><dd>Moss具身工坊</dd></div>
-          {% if item.eventAccess and not item.eventEnded %}<div><dt>参会方式</dt><dd>{{ item.eventAccess }}</dd></div>{% endif %}
+          {% if item.eventAccess and not item.eventEnded %}<div class="event-access"><dt>参会方式</dt><dd>{{ item.eventAccess }}</dd></div>{% endif %}
         </dl>
         {% if item.eventEnded %}
           <a class="button" href="{% if wangZhi %}#intro-title{% else %}#talk-reading{% endif %}">{% if item.video %}阅读直播回顾{% else %}查看相关资料{% endif %} ↗</a>
@@ -47,7 +47,7 @@ layout: base.njk
     </div>
   </div>
 </header>
-{% if item.image %}<div class="container"><figure class="talk-figure"><img data-transition-image src="{{ item.image }}" alt="{{ item.imageAlt or item.title }}" loading="eager"><figcaption>{{ item.imageAlt }}{% if item.imageCreditUrl %} · 图片来源：<a href="{{ item.imageCreditUrl }}">{{ item.imageCredit }}</a>{% endif %}</figcaption></figure></div>{% endif %}
+{% if item.image and not item.researchLayout %}<div class="container"><figure class="talk-figure"><img data-transition-image src="{{ item.image }}" alt="{{ item.imageAlt or item.title }}" loading="eager"><figcaption>{{ item.imageAlt }}{% if item.imageCreditUrl %} · 图片来源：<a href="{{ item.imageCreditUrl }}">{{ item.imageCredit }}</a>{% endif %}</figcaption></figure></div>{% endif %}
 {% if item.video %}{% include "project-video.njk" %}{% endif %}
 <section class="speaker"><div class="container speaker-grid"><div><h2 id="speaker-title">{{ item.speaker }}</h2><p class="speaker-role">{% for line in item.speakerRole | lines %}{{ line }}<br>{% endfor %}</p></div><div class="speaker-copy">{{ item.bio | markdown | safe }}</div></div></section>
 <div class="reading">
