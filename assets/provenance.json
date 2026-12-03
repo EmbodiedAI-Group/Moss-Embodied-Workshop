@@ -4,16 +4,14 @@
   "notes": "All outputs mechanically derive from pre-existing repository raster assets. No image generation was performed in this conversion. Original asset authorship and creation method are not established. Project 3 is a pre-existing illustration, not a photograph. No crop or content modification. Hero enlargement is purely mechanical and adds no source detail. Subsequent additions include a HumanEgo project figure and a user-provided QR code; see individual records.",
   "assets": [
     {
-      "path": "assets/media/li-haoran-lda-teaser.webp",
-      "source": "https://pku-epic.github.io/LDA/images/lda_teaser.png",
-      "sourcePage": "https://pku-epic.github.io/LDA/",
-      "credit": "Jiangran Lyu et al., LDA-1B",
-      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "sourceDimensions": [3588, 1416],
-      "sourceSha256": "a0e3c9f81a05b1947a11fb8a7842d09d6d8020e082673438006678ddebe292ce",
+      "path": "assets/media/li-haoran-phoenix-overview.webp",
+      "source": "https://arxiv.org/html/2611.24938v2#S3.SS4",
+      "sourcePage": "https://openphoenix-team.github.io/Phoenix-pages/",
+      "credit": "Moss 具身工坊，据 Zheng 等的 Phoenix 论文绘制",
+      "sourceVisualType": "Original schematic based on paper text",
       "outputDimensions": [1520, 600],
-      "outputSha256": "37132201cf4a831967c758c2b95a52e053fc020430de7fd121d96bef538ad81a",
-      "conversion": "Resized, metadata removed and converted to WebP at quality 88 without cropping"
+      "outputSha256": "5780c26041cd63d525004462d7efa613825d8e8d8c502a3550c7a56dc8c4527e",
+      "conversion": "Drawn with Pillow and saved as lossless WebP"
     },
     {
       "path": "assets/plates/hero-photo.png",
