@@ -4,14 +4,16 @@
   "notes": "All outputs mechanically derive from pre-existing repository raster assets. No image generation was performed in this conversion. Original asset authorship and creation method are not established. Project 3 is a pre-existing illustration, not a photograph. No crop or content modification. Hero enlargement is purely mechanical and adds no source detail. Subsequent additions include a HumanEgo project figure and a user-provided QR code; see individual records.",
   "assets": [
     {
-      "path": "assets/media/li-haoran-phoenix-overview.webp",
-      "source": "https://arxiv.org/html/2611.24938v2#S3.SS4",
-      "sourcePage": "https://openphoenix-team.github.io/Phoenix-pages/",
-      "credit": "Moss 具身工坊，据 Zheng 等的 Phoenix 论文绘制",
-      "sourceVisualType": "Original schematic based on paper text",
-      "outputDimensions": [1520, 600],
-      "outputSha256": "5780c26041cd63d525004462d7efa613825d8e8d8c502a3550c7a56dc8c4527e",
-      "conversion": "Drawn with Pillow and saved as lossless WebP"
+      "path": "assets/media/li-haoran-conrft-tasks.webp",
+      "source": "https://arxiv.org/html/2502.05450v2/tasks.jpg",
+      "sourcePage": "https://arxiv.org/html/2502.05450v2#S4.F2",
+      "credit": "Yuhui Chen et al., ConRFT, Figure 2",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "sourceDimensions": [3637, 1619],
+      "sourceSha256": "10ce71e24c69188db83c031161241eb982476193267aed7fbfd38a2174e907c8",
+      "outputDimensions": [1600, 712],
+      "outputSha256": "51d00771bac5d7225cdd5651e8e3bfeb11b53b4028b4302dd4191ab9aa1e0db4",
+      "conversion": "Resized, stripped metadata and converted to WebP at quality 88 without cropping"
     },
     {
       "path": "assets/plates/hero-photo.png",

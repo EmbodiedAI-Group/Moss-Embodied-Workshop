@@ -9,11 +9,15 @@ permalink: talks.html
 {% macro talkRows(items) %}
   <div class="projects-grid">
     {% for item in items %}
-    <a class="project-card" data-content-link href="{{ item.url }}">
-      {% if item.image %}<div class="card-visual talk-card-visual"><img src="{{ item.image }}" alt="{{ item.imageAlt or item.title }}" loading="lazy"></div>{% endif %}
+    <a class="project-card{% if item.researchLayout %} talk-card--research{% endif %}" data-content-link href="{{ item.url }}"{% if item.researchLayout %} aria-labelledby="talk-title-{{ item.id }}"{% endif %}>
+      {% if item.image %}
+        {% if item.researchLayout and item.imageCredit %}<figure class="talk-card-preview">{% endif %}
+        <div class="card-visual talk-card-visual"><img src="{{ item.image }}" alt="{{ item.imageAlt or item.title }}" loading="lazy"></div>
+        {% if item.researchLayout and item.imageCredit %}<figcaption>{{ item.imageCredit }}</figcaption></figure>{% endif %}
+      {% endif %}
       <div class="card-body">
         <p>{{ item.speaker }}{% if item.eventFormat %} · {{ item.eventFormat }}{% endif %}</p>
-        <h3 data-transition-title>{{ item.title }}</h3>
+        <h3 data-transition-title{% if item.researchLayout %} id="talk-title-{{ item.id }}"{% endif %}>{{ item.title }}</h3>
         <p><time datetime="{{ item.eventDate }}T{{ item.eventStart }}:00+08:00">{{ item.eventDate }}{% if not item.eventEnded %}（{{ item.eventDate | eventWeekday }}）{% endif %} · <span class="event-range">{{ item.eventStart }}–{{ item.eventEnd }} 北京时间</span></time></p>
         <p>{{ item.summary }}</p>
         <span class="card-cta">{% if not item.eventEnded %}查看分享预告{% elif item.video %}阅读回顾{% else %}查看相关资料{% endif %} ↗</span>
