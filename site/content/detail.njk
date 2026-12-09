@@ -52,6 +52,12 @@ layout: base.njk
 <section class="speaker"><div class="container speaker-grid"><div><h2 id="speaker-title">{{ item.speaker }}</h2><p class="speaker-role">{% for line in item.speakerRole | lines %}{{ line }}<br>{% endfor %}</p></div><div class="speaker-copy">{{ item.bio | markdown | safe }}</div></div></section>
 <div class="reading">
   <div class="container reading-grid">
+    {% if item.researchLayout and item.agenda %}
+      <details class="talk-mobile-agenda">
+        <summary>回顾目录</summary>
+        {{ item.agenda | markdown | safe }}
+      </details>
+    {% endif %}
     <article class="article" id="talk-reading"><section>{{ item.body | markdown("wang-zhi" if wangZhi else "") | safe }}</section></article>
     {% if item.agenda or item.sourceLinks %}
       <aside>
