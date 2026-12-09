@@ -20,7 +20,7 @@ permalink: projects.html
 </head>
 <body class="page-projects" data-content-section="project" data-content-kind="project">
 
-<header class="site-header"><a class="brand" href="index.html"><span class="brand-word">Moss</span><span>具身工坊</span></a><nav aria-label="主导航"><a data-nav-kind="project" href="projects.html">共创项目</a><a data-nav-kind="knowledge" href="knowledge.html">知识分享</a><a data-nav-kind="talk" href="talks.html">专家分享</a><a class="join-link" href="index.html#join">加入社区 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav><span class="section-context" aria-hidden="true"></span><div class="reading-progress" aria-hidden="true"></div></header>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-word">Moss</span><span>具身工坊</span></a><nav aria-label="主导航"><a data-nav-kind="project" href="projects.html">共创项目</a><a data-nav-kind="knowledge" href="knowledge.html">知识分享</a><a data-nav-kind="talk" href="talks.html">专家分享</a><a class="join-link" href="index.html#join">{{ "加入社区" if library.site.qrImage else "关注社区" }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></nav><span class="section-context" aria-hidden="true"></span><div class="reading-progress" aria-hidden="true"></div></header>
 <main>
 
 <section class="page-hero">
@@ -92,7 +92,7 @@ permalink: projects.html
 <h2>有想法？<span class="orange">一起做出来</span></h2>
 <p>极客项目共创欢迎任何愿意动手的伙伴。无论你擅长机械、电子、算法、结构，还是只是有一堆想法想找地方实现，这里都欢迎你。</p>
 <div class="cta-buttons">
-<a href="index.html#join" class="btn-primary"> 加入社群</a>
+<a href="index.html#join" class="btn-primary"> {{ "加入社群" if library.site.qrImage else "关注社区" }}</a>
 <a href="index.html#activities" class="btn-secondary"> 了解社区活动</a>
 </div>
 </div>

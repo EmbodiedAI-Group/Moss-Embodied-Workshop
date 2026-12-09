@@ -23,8 +23,8 @@ export default function () {
   const knowledgeTopics = knowledgeArticles.filter(item => !item.episode);
   const knowledgeSeries = knowledgeArticles.filter(item => item.episode);
   const knowledgeResources = groups.knowledge.filter(item => !item.series);
-  for (const item of groups.talks) item.eventEnded = Boolean(item.eventDate && new Date(`${item.eventDate}T${item.eventEnd || '23:59'}:00+08:00`).getTime() < now);
+  for (const item of groups.talks) item.eventEnded = item.eventEnded === true || Boolean(item.eventDate && new Date(`${item.eventDate}T${item.eventEnd || '23:59'}:00+08:00`).getTime() < now);
   const site = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
-  site.qrImage = site.qrImage.replace(/^\/+/, '');
+  site.qrImage = (site.qrImage || '').replace(/^\/+/, '');
   return { ...groups, knowledgeTopics, knowledgeSeries, knowledgeResources, talksUpcoming: groups.talks.filter(item => !item.eventEnded), talksPast: groups.talks.filter(item => item.eventEnded), all: Object.values(groups).flat(), site };
 }

@@ -25,3 +25,6 @@ assets/plates/
 
 # Generated static site
 _site/
+
+# Deployed from the talk's GitHub Release. A local copy is used for preview.
+/assets/media/li-haoran-ego-rl-20261209.mp4

@@ -1,7 +1,7 @@
 {
   "title": "具身智能中Ego数据的利用与强化学习后训练",
-  "summary": "李浩然研究深度强化学习及其在具身系统中的应用。专题收录嘉宾介绍和 Phoenix、ConRFT 两项已公开的相关研究。",
-  "date": "2026-12-02",
+  "summary": "一段人手拿杯子的视频，没有机器人的关节指令，能教会机器人什么？李浩然从第一视角视频讲到灵巧手抓取，再用真机和世界模型的实验，解释策略怎样从成功与失败中继续学习。",
+  "date": "2026-12-09",
   "published": true,
   "speaker": "李浩然",
   "speakerRole": "中国科学院自动化研究所副研究员\n硕士研究生导师\n智源青年学者",
@@ -9,18 +9,37 @@
   "eventStart": "20:00",
   "eventEnd": "22:00",
   "eventFormat": "线上分享",
-  "eventAccess": "参会入口待公布。",
+  "eventEnded": true,
   "bio": "李浩然（Haoran Li）于 2020 年在中国科学院自动化研究所获博士学位，现任该所副研究员、硕士研究生导师，为智源青年学者。他研究深度强化学习、具身大模型及其在机器人系统中的应用，关注离线强化学习、在线强化学习及二者的衔接。\n\n他在 IEEE T-RO、TNNLS 及 NeurIPS、ICLR、RSS、CVPR、ICRA、CoRL 等期刊和会议发表论文 50 余篇。根据本期嘉宾资料，他承担或参与了国家自然科学基金青年、面上和重点项目，以及重大项目子课题。他随团队在国内外机器人赛事中获 5 项冠军、3 项一等奖，参与完成的「高效深度强化学习算法和最优性分析」获北京市科学技术奖自然科学奖二等奖。\n\n[中科院自动化所资料](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129926.html) · [2026 北京智源大会资料](https://2026.baai.ac.cn/speakers) · [北京市获奖名单](https://www.beijing.gov.cn/zhengce/zcjd/202311/W020231108370533373317.pdf#page=6)",
-  "body": "## 嘉宾相关研究\n\n以下收录李浩然参与的两项已公开研究，供了解他的研究方向。本场分享的具体内容以现场为准。\n\n## Phoenix 从第一视角视频学习场景结构\n\n李浩然是 Phoenix（arXiv 预印本，2026）的共同作者。研究团队用约 3.9 万小时的第一视角视频、机器人示范和 UMI 记录学习场景表征，提取物体的空间关系以及它们在操作过程中的状态变化。随后，团队选取其中的机器人示范来预训练世界–动作模型，使模型能够根据当前观测和指令，同时预测未来的视觉状态与机器人动作。\n\n<figure class=\"paper-figure\">\n  <img src=\"https://arxiv.org/html/2611.24938v2/pretraining-data-pool.png\" width=\"2037\" height=\"1002\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" alt=\"Phoenix 训练数据构成。图中比较了第一视角、机器人和 UMI 数据的有效时长，并展示三类操作样例。\">\n  <figcaption>\n    第一视角视频约占有效数据的 64%。图中对照了三类数据的样例和时长。\n    <div class=\"paper-figure-links\">\n      <a href=\"https://arxiv.org/html/2611.24938v2#A6.F7\">Zheng 等 · Phoenix 论文图 S7</a>\n      <a href=\"https://arxiv.org/html/2611.24938v2/pretraining-data-pool.png\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"查看 Phoenix 论文图 S7 原图（新窗口）\">查看原图 ↗</a>\n    </div>\n  </figcaption>\n</figure>\n\n[阅读 Phoenix 论文](https://arxiv.org/abs/2611.24938v2) · [查看 Phoenix 项目与真机演示](https://openphoenix-team.github.io/Phoenix-pages/index_zh.html)\n\n## ConRFT：用真机反馈改进 VLA\n\n李浩然担任通讯作者的 ConRFT（RSS 2025）研究如何用强化学习微调视觉–语言–动作模型（VLA）。它先在已有示范上离线训练，再让策略在真机上执行，利用任务奖励和必要时的人类干预继续更新。这个例子说明，演示提供了学习起点，真实交互反馈则能帮助模型逐步改进操作。\n\n<figure class=\"paper-figure\">\n  <img src=\"assets/media/li-haoran-conrft-tasks.webp\" width=\"1600\" height=\"712\" loading=\"lazy\" decoding=\"async\" alt=\"ConRFT 八项真机任务的照片，包括抓香蕉、拿勺子、开抽屉和烤面包机、拿放面包、安装椅轮和挂中国结。\">\n  <figcaption>\n    ConRFT 在八项真机任务上验证方法，任务涉及抓放、操作家电及装配。\n    <div class=\"paper-figure-links\">\n      <a href=\"https://arxiv.org/html/2502.05450v2#S4.F2\">Chen 等 · ConRFT 论文图 2</a>\n      <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>\n      <a href=\"https://arxiv.org/html/2502.05450v2/tasks.jpg\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"查看 ConRFT 论文图 2 原图（新窗口）\">查看原图 ↗</a>\n    </div>\n  </figcaption>\n</figure>\n\n[查看 ConRFT 论文与演示](https://cccedric.github.io/conrft/)",
+  "body": "## 第一视角视频能教会机器人什么？\n\n人手拿起杯子时，第一视角（Ego）视频记录了手怎样接近杯口、杯子怎样离开桌面，却没有机械臂每个关节该走多少的标签。李浩然用三种训练方式解释了同一段视频能提供哪些信息。\n\n**先学会看懂场景。** Phoenix 先让编码器从视频里学习空间几何和物体随操作发生的变化。团队把长视频切成操作片段，为各阶段标注正在做的事，再引入带动作记录的机器人示范，让模型联合预测未来的视觉特征与机器人动作。\n\n<figure class=\"paper-figure\">\n  <img src=\"https://arxiv.org/html/2611.24938v2/pretraining-data-pool.png\" width=\"2037\" height=\"1002\" loading=\"lazy\" decoding=\"async\" referrerpolicy=\"no-referrer\" alt=\"Phoenix 训练数据构成。图中比较了第一视角、机器人和 UMI 数据的有效时长，并展示三类操作样例。\">\n  <figcaption>\n    第一视角视频约占有效数据的 64%。图中对照了三类数据的样例和时长。\n    <div class=\"paper-figure-links\">\n      <a href=\"https://arxiv.org/html/2611.24938v2#A6.F7\">Zheng 等 · Phoenix 论文图 S7</a>\n      <a href=\"https://arxiv.org/html/2611.24938v2/pretraining-data-pool.png\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"查看 Phoenix 论文图 S7 原图（新窗口）\">查看原图 ↗</a>\n    </div>\n  </figcaption>\n</figure>\n\n[阅读 Phoenix 论文](https://arxiv.org/abs/2611.24938v2) · [查看 Phoenix 项目与真机演示](https://openphoenix-team.github.io/Phoenix-pages/index_zh.html)\n\n**再从画面变化中寻找动作线索。** 如果训练目标只是还原下一帧，光照和背景变化也会被当成重要信号。WALA 转而学习前后帧之间语义和深度的相对变化，再把学到的隐式动作与真实机器人动作一起训练。在四项真机任务中，每项使用 50 条机器人示范时，平均成功率为 63.3%。保留这些示范，每项再加入 400 段人类视频后，平均成功率升至 74.2%。每项测试 30 次。[WALA 论文表 4](https://arxiv.org/html/2607.11397v2#S4.SS6)\n\n**灵巧手还需要可执行的轨迹。** 手指合拢时会挡住物体。团队利用接触前后能看清的物体姿态来约束中间轨迹，再按指尖接触的变化分段，从最后一段向前扩展训练。真机上，手能抓到杯口，却常在移动时让杯子滑落。李浩然在答问中指出，抓握姿态、仿真中的物体质量与真机末端的重复定位精度，都会影响这一步。\n\n## 策略怎样从真机反馈中改进？\n\n已有示范能给策略一个起点。机器人开始自己尝试后，旧数据怎样复用，每次更新又能走多远，直接影响真机训练要花多少时间。李浩然介绍的 POCO 用概率推断来更新策略，近似计算生成式策略选取某个动作的对数似然，使流模型、扩散模型也能沿用这一训练框架。实验中机器人可以自行探索，工作人员仍需重置环境。[POCO 论文](https://arxiv.org/abs/2604.01860)\n\n团队也尝试在连续学习中减少真机交互。LifeLong-RFT 从离线数据取出一条观测，由当前策略生成接下来的一小段动作。训练新任务时，这种做法帮助策略保留已经学会的技能。它也有明确的限制：数据里没有执行新动作后的真实状态，每次只能训练一个动作片段，无法从这个新状态接着推演整条轨迹。[LifeLong-RFT 论文](https://arxiv.org/abs/2602.10503)\n\n## 世界模型里的成功，真机能复现吗？\n\n同一串动作，在模型生成的画面里可能已经完成装配，真机上却还差一步。策略越依赖这些预测，早期的小误差就越可能影响后面的判断。团队从三个地方着手：用多个视角减少遮挡带来的误判，让一个动作片段内的探索变化更平滑，并在策略更新时留意它访问的状态是否偏离世界模型的训练数据。\n\n手机打包是一个接近一分钟的例子，整项操作分成四个阶段。WoVR+ 论文报告，监督微调策略的整项成功率为 30%，在世界模型中均匀采样四个阶段进行强化学习后，真机整项成功率达到 75%。对于插接、拧紧这类仅凭画面难以判断接触状态的任务，分享还介绍了把触觉加入预测的尝试。[WoVR+ 手机打包实验](https://arxiv.org/html/2610.17922v1#S5.SS5)\n\n## 现场问答\n\n**推理时一定要生成未来画面吗？** 李浩然区分了两种用法。把动作条件世界模型当作模拟器时，策略给出动作，模型返回下一步观测和机器人状态，策略据此继续决策。Phoenix 联合预测动作与未来视觉特征，执行时可以省去把特征解码为像素的步骤。\n\n**视频看起来符合物理直觉，怎样检验？** 李浩然建议先改变输入动作，看物体是否作出相应反应，再检查接触、掉落等交互是否逼真。他也解释了选择像素输出的实际原因：已有视觉策略可以直接读取生成的画面，比较它们在模型和真机上的表现。\n\n**任务失败后，怎样让机器人重试？** 最直接的办法是在示范中保留恢复过程，让模型见到失手后的状态，以及随后怎样重新抓取。在讨论的世界模型实验里，奖励来自成功／失败分类器；它给出任务结果，具体的补救动作仍要通过数据或探索学到。\n\n## 延伸阅读 · ConRFT\n\n李浩然担任通讯作者的 ConRFT（RSS 2025）研究如何用强化学习微调视觉–语言–动作模型（VLA）。它先在已有示范上离线训练，再让策略在真机上执行，利用任务奖励和必要时的人类干预继续更新。这个例子说明，演示提供了学习起点，真实交互反馈则能帮助模型逐步改进操作。\n\n<figure class=\"paper-figure\">\n  <img src=\"assets/media/li-haoran-conrft-tasks.webp\" width=\"1600\" height=\"712\" loading=\"lazy\" decoding=\"async\" alt=\"ConRFT 八项真机任务的照片，包括抓香蕉、拿勺子、开抽屉和烤面包机、拿放面包、安装椅轮和挂中国结。\">\n  <figcaption>\n    ConRFT 在八项真机任务上验证方法，任务涉及抓放、操作家电及装配。\n    <div class=\"paper-figure-links\">\n      <a href=\"https://arxiv.org/html/2502.05450v2#S4.F2\">Chen 等 · ConRFT 论文图 2</a>\n      <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>\n      <a href=\"https://arxiv.org/html/2502.05450v2/tasks.jpg\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"查看 ConRFT 论文图 2 原图（新窗口）\">查看原图 ↗</a>\n    </div>\n  </figcaption>\n</figure>\n\n[查看 ConRFT 论文与演示](https://cccedric.github.io/conrft/)",
   "researchLayout": true,
   "image": "assets/media/li-haoran-conrft-tasks.webp",
   "imageAlt": "ConRFT 论文中的八项真机任务，包括抓放物品、开抽屉、操作烤面包机和安装椅轮。",
   "imageCredit": "Chen 等，ConRFT 论文图 2 · CC BY 4.0",
   "imageCreditUrl": "https://arxiv.org/html/2502.05450v2#S4.F2",
   "sourceLinks": [
-    { "label": "李浩然的学术主页", "url": "https://haoranli-drl.github.io/" },
-    { "label": "中国科学院大学导师页", "url": "https://people.ucas.edu.cn/~lihaoran2023" },
-    { "label": "面向具身操作的视觉–语言–动作模型综述", "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c250394" },
-    { "label": "王治 HumanEgo 分享回顾", "url": "wang-zhi-talk.html" }
-  ]
+    {
+      "label": "李浩然的学术主页",
+      "url": "https://haoranli-drl.github.io/"
+    },
+    {
+      "label": "中国科学院大学导师页",
+      "url": "https://people.ucas.edu.cn/~lihaoran2023"
+    },
+    {
+      "label": "面向具身操作的视觉–语言–动作模型综述",
+      "url": "https://www.aas.net.cn/cn/article/doi/10.16383/j.aas.c250394"
+    },
+    {
+      "label": "王治 HumanEgo 分享回顾",
+      "url": "wang-zhi-talk.html"
+    }
+  ],
+  "video": "assets/media/li-haoran-ego-rl-20261209.mp4",
+  "videoTitle": "讲座回放",
+  "videoPoster": "assets/media/li-haoran-replay.webp",
+  "videoDescription": "说话人视图，时长 1 小时 27 分 47 秒。开场从第一视角数据讲起，41:09 进入强化学习后训练，1:07:02 起为会末问答。",
+  "videoAspectRatio": "16/9",
+  "videoChapters": "assets/media/li-haoran-chapters.vtt",
+  "agenda": "1. [第一视角视频的三种用法](#section-1)\n2. [真机反馈与持续学习](#section-2)\n3. [世界模型的真机检验](#section-3)\n4. [现场问答](#section-4)\n5. [延伸阅读 · ConRFT](#section-5)"
 }
