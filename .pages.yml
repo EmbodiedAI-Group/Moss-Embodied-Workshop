@@ -155,6 +155,15 @@ content:
   - name: videoTitle
     label: 回放标题（选填）
     type: string
+  - name: videoDescription
+    label: 回放简介（选填）
+    type: text
+  - name: videoChapters
+    label: 回放章节（WebVTT 路径，选填）
+    type: string
+  - name: videoAspectRatio
+    label: 回放宽高比（如 16/9，选填）
+    type: string
   - name: videoPoster
     label: 回放封面（选填）
     type: image
@@ -186,6 +195,9 @@ content:
   - name: eventAccess
     label: 参会说明（选填）
     type: string
+  - name: eventEnded
+    label: 已确认活动结束（也会按结束时间自动归档）
+    type: boolean
   - name: englishTitle
     label: 英文标题
     type: string
@@ -248,11 +260,9 @@ content:
   - name: qrImage
     label: 微信群二维码
     type: image
-    required: true
   - name: qrExpiry
     label: 有效期提示
     type: string
-    required: true
 
 - name: knowledgeGuide
   label: 知识分享导读
