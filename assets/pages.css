@@ -148,6 +148,14 @@
 .page-talk--research .article p{max-width:43rem}
 .page-talk--research .article h2:not(:first-child){margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font-size:clamp(1.35rem,2.3vw,1.55rem)}
 .page-talk--research .project-links{margin-top:0}
+.talk-mobile-agenda{display:none}
+@media(max-width:760px){
+  .talk-mobile-agenda{display:block;border-block:1px solid var(--line)}
+  .talk-mobile-agenda summary{padding-block:12px;font-weight:650;cursor:pointer}
+  .talk-mobile-agenda ol{margin:0 0 12px;padding-left:1.6em}
+  .talk-mobile-agenda a{display:inline-block;padding-block:8px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+  .page-talk--research .reading-grid>aside .agenda{display:none}
+}
 .paper-figure{margin:20px 0 0}
 .paper-figure img{width:100%;height:auto;background:#fff}
 .paper-figure figcaption{padding-top:10px;color:var(--muted);font-size:.875rem;line-height:1.7}
