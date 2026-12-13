@@ -6,6 +6,10 @@
 
 因此，处理流程应当先确定样本最终要预测的量，再决定哪些信息可以直接读取，哪些需要估计，哪些必须靠额外采集获得。
 
+<a href="../assets/media/december-series/pipeline.svg" target="_blank" rel="noopener"><img src="../assets/media/december-series/pipeline.svg" width="920" height="750" loading="lazy" decoding="async" alt="标注操作事件可以在切片后完成。预测运动需要三维轨迹，训练控制策略还要将轨迹换算到机器人能执行的动作空间。"></a>
+
+图 1　标注操作事件可以在切片后完成。预测运动需要三维轨迹，训练控制策略还要将轨迹换算到机器人能执行的动作空间。Moss 具身工坊绘制。
+
 ## 一、训练目标决定处理到哪一步
 
 | 训练任务 | 每条样本需要的目标 | 处理到哪一步 |
@@ -28,6 +32,14 @@
 [EgoDex 的数据说明](https://github.com/apple-aiml-research/ml-egodex)给出了明确约定。同名 MP4 和 HDF5 文件配对，首帧对应第一组位姿。相机和各关节的变换都相对于录制会话开始时建立的 ARKit 原点。读取这类数据时，手腕位置已经在会话坐标系里，再乘一次相机位姿就会把头部运动重复算进去。
 
 建议给每次录制保存一份说明，写明会话编号、时间单位、相机内参和畸变参数，并为每个位姿字段写出变换的起点与终点。只写一个“外参”字段，后续很难判断它表示相机到世界，还是世界到相机。
+
+<a href="../assets/media/december-series/ego_data_collection.png" target="_blank" rel="noopener"><img src="../assets/media/december-series/ego_data_collection.png" width="647" height="367" loading="lazy" decoding="async" alt="EgoScale 中间训练阶段的人类数据采集设备。头部和双腕相机提供三个视角，追踪器和手套记录手臂及手指运动。"></a>
+
+图 2　EgoScale 中间训练阶段的人类数据采集设备。头部和双腕相机提供三个视角，追踪器和手套记录手臂及手指运动。原图出自 Ruijie Zheng 等，<a href="https://arxiv.org/html/2602.16710v1#S2.F2.sf1">EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data，图 2a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。
+
+图中的采集设备用于缩小人与机器人之间的观测差异。头部相机更容易看到两只手的相对位置，腕部相机能保留手掌附近的细节。把三路视频放在一起时，需要为每个相机保存独立内参和时间戳。腕部相机会随手运动，它相对手腕的安装位置可以固定，相对头部相机的位置却随时间变化。
+
+这里还要区分传感器的两种用途。手套可以为训练提供手指动作标签，部署时机器人却没有操作者的手套信号。整理样本时，应分别列出策略运行时能读到的输入，以及只在训练时生成目标所需的测量。
 
 ### 时间同步为什么要先于轨迹计算
 
@@ -73,6 +85,26 @@
 [UMI](https://arxiv.org/abs/2402.10329) 在采集阶段就让操作者使用手持夹爪。工具运动和开合量更接近目标控制量，部署时再匹配相对轨迹和执行延迟。这种方法需要专门的采集设备，已有的徒手录像无法补录当时的工具状态。
 
 如果需要显式地把徒手轨迹转成夹爪位姿，可以先估计预期接触点，以两点连线确定闭合轴，再用接近方向确定其余朝向。根据夹爪几何换算出工具中心后，还要用目标机械臂求逆运动学。缺少接触点或接近方向时，可以只保留有依据的位置监督。
+
+### EgoScale 怎样对齐人手与灵巧手
+
+<a href="../assets/media/december-series/pull_figure.png" target="_blank" rel="noopener"><img src="../assets/media/december-series/pull_figure.png" width="2023" height="964" loading="lazy" decoding="async" alt="EgoScale 的数据使用顺序。左侧是大规模人类视频预训练，中间用人与机器人的对齐数据继续训练，右侧用具体任务数据调整策略。"></a>
+
+图 3　EgoScale 的数据使用顺序。左侧是大规模人类视频预训练，中间用人与机器人的对齐数据继续训练，右侧用具体任务数据调整策略。原图出自 Ruijie Zheng 等，<a href="https://arxiv.org/html/2602.16710v1#S0.F1">EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data，图 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。
+
+[EgoScale](https://arxiv.org/html/2602.16710v1) 的预训练数据包含 20,854 小时第一视角人类视频。论文把手臂和手指动作分开表示。手臂部分关心手腕相对运动，手指部分则把人手关键点转换为目标灵巧手的关节角。图 2 的专用采集装置服务于后续的对齐阶段，不能据此推断全部预训练视频都带有同样的传感器记录。
+
+假设 W₀ 和 Wₜ 表示同一世界系下，动作片段起点和时刻 t 的手腕位姿。相对运动可写成 ΔWₜ = W₀⁻¹ Wₜ。它把整个片段的位移和旋转都表示在起始手腕系里。若统一更换世界坐标原点，两项位姿左侧共有的变换会在计算中抵消。若每帧使用了不同且未经补偿的相机坐标系，这个抵消条件就不成立。
+
+灵巧手重定向还要处理骨长和关节数量的差异。论文使用目标手的运动学模型，给定一组候选关节角，先算出机器人指节和指尖的位置，再根据与人手对应点的差异调整关节角。得到的是目标灵巧手的关节动作。把这套动作换给另一只自由度不同的手时，需要重新处理关节对应关系。
+
+<a href="../assets/media/december-series/architecture.png" target="_blank" rel="noopener"><img src="../assets/media/december-series/architecture.png" width="1694" height="1069" loading="lazy" decoding="async" alt="EgoScale 让图像和指令进入视觉语言模型，动作模块结合机器人状态生成手指关节角与末端位姿。"></a>
+
+图 4　EgoScale 让图像和指令进入视觉语言模型，动作模块结合机器人状态生成手指关节角与末端位姿。原图出自 Ruijie Zheng 等，<a href="https://arxiv.org/html/2602.16710v1#S2.F2.sf2">EgoScale: Scaling Dexterous Manipulation with Diverse Egocentric Human Data，图 2b</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。
+
+图中有一条容易忽略的输入，即机器人自身的关节状态。人类视频缺少对应的本体状态，作者用一个可学习的占位表示处理缺失输入，并用与本体对应的轻量模块连接不同的状态和动作空间。这样，模型可以共享对图像与任务的理解，同时保留不同机器人的控制接口。
+
+选择处理路线时，已有徒手视频并且需要灵巧手关节目标，可以参考 EgoScale 的做法。若目标是两指夹爪，记录开合量和工具中心轨迹通常更直接。若只关心任务进度，额外求解每个指节的角度很难改善事件标签。
 
 ## 六、一条训练样本应当保留什么
 
