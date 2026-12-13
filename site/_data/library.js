@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export default function () {
+  const now = Date.now();
   const types = { projects: 'project', knowledge: 'knowledge', talks: 'talk', updates: 'update' };
   const groups = {};
   for (const [folder, kind] of Object.entries(types)) {
@@ -16,9 +17,9 @@ export default function () {
       }
       const headings = [...(item.body || '').matchAll(/^##\s+(.+)$/gm)].map((match, index) => ({ title: match[1].replace(/[*_`]/g, ''), id: `section-${index + 1}` }));
       return { ...item, headings, image: (item.image || '').replace(/^\/+/, ''), video: (item.video || '').replace(/^\/+/, ''), videoPoster: (item.videoPoster || '').replace(/^\/+/, ''), kind, url: item.legacyUrl || `${kind}-${stem}.html`, id: `${kind}:${stem}` };
-    }).filter(item => item.published !== false).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (a.legacyOrder || 9999) - (b.legacyOrder || 9999) || a.id.localeCompare(b.id));
+    }).filter(item => item.published !== false && (!item.publishAt || Date.parse(item.publishAt) <= now))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (a.legacyOrder || 9999) - (b.legacyOrder || 9999) || a.id.localeCompare(b.id));
   }
-  const now = Date.now();
   const knowledgeArticles = groups.knowledge.filter(item => item.series);
   const knowledgeTopics = knowledgeArticles.filter(item => !item.episode);
   const knowledgeSeries = knowledgeArticles.filter(item => item.episode);
