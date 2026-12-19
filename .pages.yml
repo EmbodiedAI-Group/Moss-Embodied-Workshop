@@ -195,6 +195,9 @@ content:
   - name: eventAccess
     label: 参会说明（选填）
     type: string
+  - name: meetingUrl
+    label: 腾讯会议邀请链接（选填）
+    type: string
   - name: eventEnded
     label: 已确认活动结束（也会按结束时间自动归档）
     type: boolean

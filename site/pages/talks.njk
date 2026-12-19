@@ -17,7 +17,7 @@ permalink: talks.html
       {% endif %}
       <div class="card-body">
         <p>{{ item.speaker }}{% if item.eventFormat %} · {{ item.eventFormat }}{% endif %}</p>
-        <h3 data-transition-title{% if item.researchLayout %} id="talk-title-{{ item.id }}"{% endif %}>{{ item.title }}</h3>
+        <h3 data-transition-title{% if item.researchLayout %} id="talk-title-{{ item.id }}"{% endif %}>{% include "talk-title.njk" %}</h3>
         <p><time datetime="{{ item.eventDate }}T{{ item.eventStart }}:00+08:00">{{ item.eventDate }}{% if not item.eventEnded %}（{{ item.eventDate | eventWeekday }}）{% endif %} · <span class="event-range">{{ item.eventStart }}–{{ item.eventEnd }} 北京时间</span></time></p>
         <p>{{ item.summary }}</p>
         <span class="card-cta">{% if not item.eventEnded %}查看分享预告{% elif item.video %}阅读回顾{% else %}查看相关资料{% endif %} ↗</span>

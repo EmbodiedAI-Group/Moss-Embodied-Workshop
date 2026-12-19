@@ -1,0 +1,6 @@
+{%- set parts = item.title.split("：") -%}
+{%- if item.researchLayout and parts.length == 2 -%}
+  {{ parts[0] }}：<br><span>{{ parts[1] }}</span>
+{%- else -%}
+  {{ item.title }}
+{%- endif -%}

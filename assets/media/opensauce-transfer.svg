@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">跨平台迁移后的平均测试成功率</title>
+  <desc id="desc">从零开发与复用 Skill 的对比。仿真到仿真 41.1% 对 93.3%，仿真到真机 30.0% 对 89.4%，真机到真机 30.0% 对 94.4%。数据来自 OpenSauce 技术报告表 2。</desc>
+  <rect width="920" height="400" fill="#f1f5fa"/>
+  <g font-family="Inter, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="28" fill="#152238">
+    <text x="32" y="53" font-weight="bold" font-size="32">平均测试成功率</text>
+    <rect x="440" y="31" width="24" height="24" fill="#8796ad"/>
+    <text x="477" y="53">从零开发</text>
+    <rect x="659" y="31" width="24" height="24" fill="#2456ec"/>
+    <text x="696" y="53">复用 Skill</text>
+    <path stroke="#c8d3e1" d="M32 80H888M235 99V375M375 99V375M515 99V375M655 99V375M795 99V375"/>
+    <text x="32" y="153">仿真 → 仿真</text>
+    <text x="32" y="247">仿真 → 真机</text>
+    <text x="32" y="341">真机 → 真机</text>
+    <path fill="#8796ad" d="M235 111h230.16v24H235zM235 205h168v24H235zM235 299h168v24H235z"/>
+    <path fill="#2456ec" d="M235 147h522.48v24H235zM235 241h500.64v24H235zM235 335h528.64v24H235z"/>
+    <text x="478" y="133">41.1%</text>
+    <text x="416" y="227">30.0%</text>
+    <text x="416" y="321">30.0%</text>
+    <g fill="#1447d5" font-weight="bold">
+      <text x="770" y="169">93.3%</text>
+      <text x="749" y="263">89.4%</text>
+      <text x="777" y="357">94.4%</text>
+    </g>
+  </g>
+</svg>
