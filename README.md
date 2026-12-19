@@ -2,6 +2,8 @@
 
 [Moss具身工坊](https://embodiedai-group.github.io/Moss-Embodied-Workshop/) 是一个聚焦具身智能的开放社区。网站通过 GitHub Pages 发布；项目、知识分享、专家分享与社区动态由内容文件和模板生成。
 
+**12 月 24 日专家分享** · 北京时间周四 20:00–22:00，李沛言分享《OpenSauce 解读：从权重到技能的范式迁移》。[查看分享大纲和参会信息](https://embodiedai-group.github.io/Moss-Embodied-Workshop/talk-li-peiyan.html)
+
 **12 月 9 日专家分享** · 李浩然从第一视角视频讲到灵巧手抓取与真机强化学习。[阅读分享回顾与观看回放](https://embodiedai-group.github.io/Moss-Embodied-Workshop/talk-li-haoran.html)
 
 ## 日常内容更新
