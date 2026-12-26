@@ -12,5 +12,11 @@
       您的浏览器不支持播放视频。<a href="{{ item.video }}">下载视频</a>
     </video>
     <div class="promo-tools" hidden><label><input type="checkbox" data-video-loop> 循环播放</label></div>
+    {% if item.kind == "talk" and item.videoChapters %}
+      <details class="promo-chapters" hidden>
+        <summary>按章节观看</summary>
+        <ol></ol>
+      </details>
+    {% endif %}
   </div>
 </section>
