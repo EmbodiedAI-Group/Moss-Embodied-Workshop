@@ -14,6 +14,7 @@ layout: base.njk
 {% include "knowledge-article.njk" %}
 {% elif item.kind == 'talk' %}
 {% set wangZhi = item.legacyUrl == "wang-zhi-talk.html" %}
+{% set hasReplay = item.eventEnded and item.video %}
 <header class="hero">
   <div class="container">
     <div class="breadcrumb"><a href="index.html">首页</a> / <a href="talks.html">专家分享</a> / {{ item.speaker }}</div>
@@ -25,19 +26,24 @@ layout: base.njk
         {% if item.secondaryTitle or item.eventFormat %}<p class="secondary-title">{{ item.secondaryTitle or item.summary }}</p>{% endif %}
       </div>
       <aside class="event-info">
-        <h2>{% if not item.eventEnded %}分享预告{% elif item.video %}直播回顾{% else %}活动已结束{% endif %}</h2>
+        <h2>{% if not item.eventEnded %}分享预告{% elif hasReplay %}分享回顾{% else %}活动已结束{% endif %}</h2>
         <dl>
           <div><dt>分享嘉宾</dt><dd>{{ item.speaker }}</dd></div>
           <div>
-            <dt>活动时间</dt>
-            <dd><time datetime="{{ item.eventDate }}T{{ item.eventStart }}:00+08:00">{{ item.eventDate }}{% if item.eventFormat %}（{{ item.eventDate | eventWeekday }}）{% endif %} <span class="event-range">{{ item.eventStart }}–{{ item.eventEnd }}</span></time>北京时间（UTC+8）</dd>
+            {% if hasReplay %}
+              <dt>分享日期</dt>
+              <dd><time datetime="{{ item.eventDate }}">{{ item.eventDate }}</time></dd>
+            {% else %}
+              <dt>活动时间</dt>
+              <dd><time datetime="{{ item.eventDate }}T{{ item.eventStart }}:00+08:00">{{ item.eventDate }}{% if item.eventFormat %}（{{ item.eventDate | eventWeekday }}）{% endif %} <span class="event-range">{{ item.eventStart }}–{{ item.eventEnd }}</span></time>北京时间（UTC+8）</dd>
+            {% endif %}
           </div>
           {% if item.eventFormat %}<div><dt>活动形式</dt><dd>{{ item.eventFormat }}</dd></div>{% endif %}
           <div><dt>主办社区</dt><dd>Moss具身工坊</dd></div>
           {% if item.eventAccess and not item.eventEnded %}<div class="event-access"><dt>参会方式</dt><dd>{{ item.eventAccess }}</dd></div>{% endif %}
         </dl>
         {% if item.eventEnded %}
-          <a class="button" href="{% if wangZhi %}#intro-title{% else %}#talk-reading{% endif %}">{% if item.video %}阅读直播回顾{% else %}查看相关资料{% endif %} ↗</a>
+          <a class="button" href="{% if wangZhi %}#intro-title{% else %}#talk-reading{% endif %}">{% if hasReplay %}阅读分享回顾{% else %}查看相关资料{% endif %} ↗</a>
         {% elif item.meetingUrl and item.meetingUrl.startsWith("https://meeting.tencent.com/dm/") %}
           <a class="button" href="{{ item.meetingUrl }}" target="_blank" rel="noopener noreferrer">加入腾讯会议 ↗</a>
         {% elif item.eventAccess %}

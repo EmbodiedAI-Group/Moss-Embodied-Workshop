@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="462" viewBox="0 0 920 462" role="img" aria-labelledby="title desc">
+  <title id="title">技能蒸馏时机与目标端平均测试成功率</title>
+  <desc id="desc">源端首次成功、五次至少成功三次、五次全过时，RoboCasa 到 LIBERO 依次为 80.0%、30.0%、43.3%，RoboLab 到 RoboTwin 为 26.7%、23.3%、73.3%。</desc>
+  <rect width="920" height="462" fill="#f1f5fa"/>
+  <g font-family="Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#152238" font-size="28">
+    <text x="34" y="52" font-size="34" font-weight="bold">目标端平均测试成功率</text>
+    <path d="M43 99h58" stroke="#164bcc" stroke-width="5"/>
+    <circle cx="72" cy="99" r="9" fill="#164bcc"/>
+    <text x="118" y="108">RoboCasa → LIBERO</text>
+    <path d="M487 99h58" stroke="#00746d" stroke-width="5" stroke-dasharray="9 5"/>
+    <rect x="507" y="90" width="18" height="18" fill="#00746d"/>
+    <text x="562" y="108">RoboLab → RoboTwin</text>
+    <path d="M122 158H863 M122 268H863 M122 378H863" stroke="#c3cedd" stroke-width="2"/>
+    <g text-anchor="end" fill="#506079" font-size="25">
+      <text x="102" y="166">100%</text><text x="102" y="276">50%</text><text x="102" y="386">0%</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="205" y="432">首次成功</text><text x="504" y="432">至少 3/5</text><text x="799" y="432">5/5 全过</text>
+      <g fill="#164bcc" font-weight="bold">
+        <path d="M205 202L504 312L799 282.74" fill="none" stroke="#164bcc" stroke-width="5"/>
+        <circle cx="205" cy="202" r="9"/><circle cx="504" cy="312" r="9"/><circle cx="799" cy="282.74" r="9"/>
+        <text x="205" y="185">80.0%</text><text x="504" y="287">30.0%</text><text x="799" y="323">43.3%</text>
+      </g>
+      <g fill="#00746d" font-weight="bold">
+        <path d="M205 319.26L504 326.74L799 216.74" fill="none" stroke="#00746d" stroke-width="5" stroke-dasharray="12 7"/>
+        <rect x="197" y="311.26" width="16" height="16"/><rect x="496" y="318.74" width="16" height="16"/><rect x="791" y="208.74" width="16" height="16"/>
+        <text x="205" y="358">26.7%</text><text x="504" y="366">23.3%</text><text x="799" y="198">73.3%</text>
+      </g>
+    </g>
+  </g>
+</svg>

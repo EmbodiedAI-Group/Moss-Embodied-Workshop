@@ -32,6 +32,8 @@ jobs:
           echo '9979bad6ca1b30f912d88936eee77549e145a53c18eaee6828468a8ca013f0ac  _site/assets/media/wang-zhi-humanego-forceband-final.mp4' | sha256sum --check
           gh release download talk-li-haoran-screen-20261209 --repo "$GITHUB_REPOSITORY" --pattern li-haoran-screen-20261209.mp4 --dir _site/assets/media
           echo '0008aa718b4e168190b676e2aeb0a6f1ae3de06f2db53147fd8b83ee2b95f3ce  _site/assets/media/li-haoran-screen-20261209.mp4' | sha256sum --check
+          gh release download talk-li-peiyan-screen-20261224 --repo "$GITHUB_REPOSITORY" --pattern li-peiyan-screen-20261224.mp4 --dir _site/assets/media
+          echo '061cb6817c9c3527f86bb17c7d91174df80747d386eb5bd25f6f54d7c090680a  _site/assets/media/li-peiyan-screen-20261224.mp4' | sha256sum --check
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
