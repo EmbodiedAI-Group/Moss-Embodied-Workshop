@@ -1,1 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="750" viewBox="0 0 920 750" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>第一视角数据处理流程</title><rect width="920" height="100%" fill="#f8f8f2"/><defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#52756c"/></marker></defs><text x="34" y="53" fill="#183831" font-size="33" font-weight="700" text-anchor="start">第一视角数据处理流程</text><rect x="35" y="86" width="850" height="78" rx="14" fill="#dceee5"/><text x="460" y="136" fill="#126350" font-size="28" font-weight="700" text-anchor="middle">原始视频、传感器记录、设备标定与会话信息</text><path d="M460 164V199" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><rect x="35" y="203" width="850" height="78" rx="14" fill="#dceee5"/><text x="460" y="252" fill="#126350" font-size="27" font-weight="700" text-anchor="middle">统一时间戳，划分操作片段，标注事件与结果</text><path d="M460 281V307H175V342" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><path d="M460 307H607V342" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><rect x="35" y="347" width="280" height="258" rx="14" fill="#f9e6d6"/><text x="175" y="404" fill="#a94423" font-size="28" font-weight="700" text-anchor="middle">操作理解</text><text x="175" y="466" fill="#183831" font-size="25" font-weight="500" text-anchor="middle">保留可观察的</text><text x="175" y="503" fill="#183831" font-size="25" font-weight="500" text-anchor="middle">动作与结果</text><text x="175" y="570" fill="#a94423" font-size="23" font-weight="500" text-anchor="middle">无需恢复三维轨迹</text><rect x="335" y="347" width="550" height="108" rx="14" fill="#e4ecf4"/><text x="610" y="390" fill="#275a84" font-size="26" font-weight="700" text-anchor="middle">相机位姿 + 手部姿态 + 物体位置</text><text x="610" y="431" fill="#183831" font-size="24" font-weight="500" text-anchor="middle">读取设备结果，或从视频估计</text><path d="M610 455V493" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><rect x="335" y="498" width="550" height="107" rx="14" fill="#e4ecf4"/><text x="610" y="539" fill="#275a84" font-size="26" font-weight="700" text-anchor="middle">统一参考系、尺度与有效标记</text><text x="610" y="580" fill="#183831" font-size="24" font-weight="500" text-anchor="middle">需要机器人动作时，再做重定向</text><path d="M175 605V649" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><path d="M474 605V649" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><path d="M750 605V649" stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)"/><rect x="35" y="653" width="270" height="70" rx="14" fill="#dceee5"/><text x="170" y="698" fill="#126350" font-size="26" font-weight="700" text-anchor="middle">事件标签</text><rect x="325" y="653" width="270" height="70" rx="14" fill="#dceee5"/><text x="460" y="698" fill="#126350" font-size="26" font-weight="700" text-anchor="middle">三维轨迹</text><rect x="615" y="653" width="270" height="70" rx="14" fill="#dceee5"/><text x="750" y="698" fill="#126350" font-size="26" font-weight="700" text-anchor="middle">工具位姿与开度</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="750" viewBox="0 0 920 750" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#183831" font-size="24">
+  <title>第一视角数据处理流程</title>
+  <desc>先检查和清洗原始记录，再同步和切片。操作理解只需复核事件标注。预测运动和控制夹爪还需检查轨迹标注，夹爪动作需按目标工具验证。</desc>
+  <rect width="920" height="750" fill="#f8f8f2"/>
+  <defs>
+    <marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#52756c"/>
+    </marker>
+  </defs>
+  <text x="35" y="48" font-size="33" font-weight="700" text-anchor="start">第一视角数据处理流程</text>
+  <g fill="#dceee5">
+    <rect x="35" y="72" width="850" height="105" rx="14"/>
+    <rect x="35" y="213" width="850" height="68" rx="14"/>
+    <rect x="35" y="651" width="270" height="72" rx="14"/>
+    <rect x="325" y="651" width="270" height="72" rx="14"/>
+    <rect x="615" y="651" width="270" height="72" rx="14"/>
+  </g>
+  <rect x="35" y="332" width="270" height="278" rx="14" fill="#f9e6d6"/>
+  <g fill="#e4ecf4">
+    <rect x="325" y="332" width="560" height="133" rx="14"/>
+    <rect x="325" y="514" width="270" height="96" rx="14"/>
+    <rect x="615" y="514" width="270" height="96" rx="14"/>
+  </g>
+  <g stroke="#52756c" stroke-width="3" fill="none" marker-end="url(#end)">
+    <path d="M460 177V208"/>
+    <path d="M460 281V301H170V327"/>
+    <path d="M460 301H605V327"/>
+    <path d="M605 465V484H460V509"/>
+    <path d="M605 484H750V509"/>
+    <path d="M170 610V646"/>
+    <path d="M460 610V646"/>
+    <path d="M750 610V646"/>
+  </g>
+  <text x="460" y="114" fill="#126350" font-size="28" font-weight="700">原始数据质检与清洗</text>
+  <text x="460" y="152">核对视频与传感器记录，检查掉帧和时钟异常，标出受影响的区间</text>
+  <text x="460" y="257" fill="#126350" font-size="27" font-weight="700">对齐时间戳，划分操作片段，按训练目标处理</text>
+  <text x="170" y="380" fill="#a94423" font-size="28" font-weight="700">操作理解</text>
+  <text x="170" y="435">对照原片复核标注</text>
+  <text x="170" y="475">修正动作和起止时间</text>
+  <text x="170" y="515">结果不明时标为未知</text>
+  <text x="170" y="577" fill="#a94423">无需恢复三维轨迹</text>
+  <text x="605" y="371" fill="#275a84" font-size="27" font-weight="700">轨迹标注质检与清洗</text>
+  <text x="605" y="409">读取或估计位姿，统一参考系和尺度</text>
+  <text x="605" y="444">复核轨迹跳变，标出跟踪丢失的时段</text>
+  <text x="460" y="552" fill="#275a84" font-size="26" font-weight="700">运动预测</text>
+  <text x="460" y="588">仅用有效点计算误差</text>
+  <text x="750" y="552" fill="#275a84" font-size="26" font-weight="700">夹爪动作重定向</text>
+  <text x="750" y="588">验证目标位姿可达性</text>
+  <g fill="#126350" font-size="26" font-weight="700">
+    <text x="170" y="696">事件标签</text>
+    <text x="460" y="696">三维轨迹</text>
+    <text x="750" y="696">工具位姿与开度</text>
+  </g>
+</svg>
